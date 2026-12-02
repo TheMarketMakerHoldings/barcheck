@@ -186,7 +186,7 @@ def _unreadable(bars: Bars) -> list[Finding]:
 def _bad_price(bars: Bars) -> list[Finding]:
     p = _prices(bars)
     out = []
-    missing = ~np.isfinite(p).all(axis=1)
+    missing: Bools = ~np.isfinite(p).all(axis=1)
     if missing.any():
         n = int(missing.sum())
         out.append(
@@ -342,7 +342,7 @@ def _off_tick(bars: Bars, tick: float | None) -> tuple[float | None, list[Findin
         tick = _infer_tick(p[outright] if outright.any() else p)
     if tick is None:
         return None, []
-    bad = (np.isfinite(p) & ~_on_tick(p, tick)).any(axis=1)
+    bad: Bools = (np.isfinite(p) & ~_on_tick(p, tick)).any(axis=1)
     if not bad.any():
         return tick, []
     n = int(bad.sum())
